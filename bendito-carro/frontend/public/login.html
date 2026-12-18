@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bendito Carro — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #B83200;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page-canvas {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background-color: #B83200;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      padding: clamp(20px, 4vh, 48px) clamp(28px, 6.5vw, 96px) clamp(20px, 4vh, 48px) 0;
+      overflow: hidden;
+    }
+
+    .login-input {
+      width: 100%;
+      height: 56px;
+      border-radius: 10px;
+      border: 1.5px solid #EFE4DD;
+      background-color: #FFFFFF;
+      padding: 0 20px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 20px;
+      color: #5A220A;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .login-input::placeholder {
+      color: #8F5D45;
+    }
+
+    .login-input:focus {
+      border-color: #FF5A00;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 56px;
+      border: none;
+      border-radius: 10px;
+      background-image: linear-gradient(90deg, #FF5A00 0%, #CC3D00 100%);
+      box-shadow: 0 10px 24px rgba(204, 61, 0, 0.25);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      cursor: pointer;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 20px;
+    }
+
+    .submit-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .subtle-link {
+      color: #8F5D45;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-weight: 500;
+    }
+
+    .subtle-link:hover {
+      color: #CC3D00;
+    }
+
+    /* Neon orange glow & back-and-forth ("ida e volta") animations */
+    .neon-glow {
+      filter: drop-shadow(0 0 6px #FF8C1A) drop-shadow(0 0 14px rgba(255, 90, 0, 0.85));
+    }
+
+    @keyframes neonChevronSweep {
+      0% {
+        stroke-dashoffset: 0;
+        opacity: 0.78;
+      }
+      100% {
+        stroke-dashoffset: -140;
+        opacity: 1;
+      }
+    }
+
+    @keyframes neonTrackLeft {
+      0% {
+        transform: translate(-38px, 11px);
+        opacity: 0.72;
+      }
+      100% {
+        transform: translate(46px, -13px);
+        opacity: 1;
+      }
+    }
+
+    @keyframes neonTrackDiag {
+      0% {
+        transform: translate(24px, -42px);
+        opacity: 0.74;
+      }
+      100% {
+        transform: translate(-26px, 44px);
+        opacity: 1;
+      }
+    }
+
+    .anim-neon-chevron {
+      stroke-dasharray: 230 90;
+      animation: neonChevronSweep 3.2s ease-in-out infinite alternate;
+    }
+
+    .anim-neon-left-1 {
+      animation: neonTrackLeft 3.1s ease-in-out infinite alternate;
+    }
+
+    .anim-neon-left-2 {
+      animation: neonTrackLeft 3.7s ease-in-out infinite alternate-reverse;
+    }
+
+    .anim-neon-left-3 {
+      animation: neonTrackLeft 4.2s ease-in-out infinite alternate;
+    }
+
+    .anim-neon-diag-1 {
+      animation: neonTrackDiag 3.4s ease-in-out infinite alternate;
+    }
+
+    .anim-neon-diag-2 {
+      animation: neonTrackDiag 4.0s ease-in-out infinite alternate-reverse;
+    }
+
+    .anim-neon-diag-3 {
+      animation: neonTrackDiag 3.6s ease-in-out infinite alternate;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-canvas">
+    <!-- Left White Chevron Accent -->
+    <svg viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; left: 0px; top: 16vh; width: clamp(120px, 14vw, 200px); height: auto; z-index: 1; pointer-events: none;">
+      <path d="M-20 40 L80 210 L175 45" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />
+    </svg>
+
+    <!-- Center White Diagonal Stripes -->
+    <svg viewBox="0 0 460 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; left: 34.5vw; top: 0px; width: 32vw; height: 100vh; z-index: 1; pointer-events: none;">
+      <line x1="80" y1="-20" x2="180" y2="160" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+      <line x1="250" y1="-20" x2="120" y2="210" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+      <line x1="410" y1="-20" x2="290" y2="190" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+      <line x1="295" y1="680" x2="165" y2="910" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity="0.9" />
+    </svg>
+
+    <!-- Right White Dotted Strip -->
+    <div style="position: absolute; right: 0px; top: 0px; width: clamp(90px, 11.8vw, 170px); height: 100vh; background-color: #FFFFFF; display: flex; overflow: hidden; z-index: 1; pointer-events: none;">
+      <svg width="100%" height="100%" viewBox="0 0 170 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="orangeDots" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="4" r="1.5" fill="#FF5A00" opacity="0.22" />
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="170" height="900" fill="url(#orangeDots)" />
+      </svg>
+    </div>
+
+    <!-- Animated Neon Orange Left Chevron -->
+    <svg viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; left: 0px; top: 15vh; width: clamp(120px, 14vw, 200px); height: auto; z-index: 1; pointer-events: none;">
+      <g class="neon-glow anim-neon-chevron">
+        <path d="M-20 64 L76 226 L174 62" stroke="#FF7A00" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.32" />
+        <path d="M-20 64 L76 226 L174 62" stroke="#FF9933" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />
+        <path d="M-20 64 L76 226 L174 62" stroke="#FFE8CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.98" />
+      </g>
+    </svg>
+
+    <!-- Animated Neon Orange Bottom-Left Speed Lines -->
+    <svg viewBox="0 0 600 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; left: 0px; bottom: 2vh; width: clamp(320px, 41.5vw, 600px); height: auto; z-index: 1; pointer-events: none;">
+      <g class="neon-glow anim-neon-left-1">
+        <line x1="-20" y1="100" x2="260" y2="20" stroke="#FF6A00" stroke-width="20" stroke-linecap="round" opacity="0.28" />
+        <line x1="-20" y1="100" x2="260" y2="20" stroke="#FF8C1A" stroke-width="7" stroke-linecap="round" opacity="0.92" />
+        <line x1="-20" y1="100" x2="260" y2="20" stroke="#FFE8CC" stroke-width="2.2" stroke-linecap="round" opacity="0.98" />
+      </g>
+
+      <g class="neon-glow anim-neon-left-2">
+        <line x1="60" y1="156" x2="430" y2="52" stroke="#FF6A00" stroke-width="16" stroke-linecap="round" opacity="0.25" />
+        <line x1="60" y1="156" x2="430" y2="52" stroke="#FF9933" stroke-width="5.5" stroke-linecap="round" opacity="0.9" />
+        <line x1="60" y1="156" x2="430" y2="52" stroke="#FFE8CC" stroke-width="1.8" stroke-linecap="round" opacity="0.98" />
+      </g>
+
+      <g class="neon-glow anim-neon-left-3">
+        <line x1="160" y1="214" x2="540" y2="106" stroke="#FF6A00" stroke-width="14" stroke-linecap="round" opacity="0.24" />
+        <line x1="160" y1="214" x2="540" y2="106" stroke="#FF8C1A" stroke-width="4.5" stroke-linecap="round" opacity="0.88" />
+        <line x1="160" y1="214" x2="540" y2="106" stroke="#FFE8CC" stroke-width="1.5" stroke-linecap="round" opacity="0.98" />
+      </g>
+    </svg>
+
+    <!-- Animated Neon Orange Center Streaks -->
+    <svg viewBox="0 0 460 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; left: 34.5vw; top: 0px; width: 32vw; height: 100vh; z-index: 1; pointer-events: none;">
+      <g class="neon-glow anim-neon-diag-1">
+        <line x1="365" y1="-20" x2="245" y2="190" stroke="#FF6A00" stroke-width="18" stroke-linecap="round" opacity="0.3" />
+        <line x1="365" y1="-20" x2="245" y2="190" stroke="#FF9429" stroke-width="6" stroke-linecap="round" opacity="0.92" />
+        <line x1="365" y1="-20" x2="245" y2="190" stroke="#FFE8CC" stroke-width="2" stroke-linecap="round" opacity="0.98" />
+      </g>
+
+      <g class="neon-glow anim-neon-diag-2">
+        <line x1="340" y1="330" x2="215" y2="545" stroke="#FF6A00" stroke-width="18" stroke-linecap="round" opacity="0.28" />
+        <line x1="340" y1="330" x2="215" y2="545" stroke="#FF8C1A" stroke-width="6" stroke-linecap="round" opacity="0.9" />
+        <line x1="340" y1="330" x2="215" y2="545" stroke="#FFE8CC" stroke-width="2" stroke-linecap="round" opacity="0.98" />
+      </g>
+
+      <g class="neon-glow anim-neon-diag-3">
+        <line x1="250" y1="705" x2="120" y2="925" stroke="#FF6A00" stroke-width="18" stroke-linecap="round" opacity="0.3" />
+        <line x1="250" y1="705" x2="120" y2="925" stroke="#FF9429" stroke-width="6" stroke-linecap="round" opacity="0.92" />
+        <line x1="250" y1="705" x2="120" y2="925" stroke="#FFE8CC" stroke-width="2" stroke-linecap="round" opacity="0.98" />
+      </g>
+    </svg>
+
+    <!-- Hero Curved Arch -->
+    <section style="position: absolute; left: clamp(44px, 8vw, 115px); top: 0px; width: clamp(390px, 45vw, 650px); height: min(620px, 68vh); border-bottom-left-radius: 28px; border-bottom-right-radius: min(580px, 64vh); background-image: linear-gradient(135deg, #FF7A2F 0%, #FF4D00 100%); display: flex; flex-direction: column; padding: clamp(44px, 9vh, 96px) clamp(28px, 4vw, 56px) clamp(60px, 12vh, 120px) clamp(28px, 4vw, 56px); z-index: 2;">
+      <div style="display: flex; flex-direction: column; gap: 6px; width: min(490px, 100%);">
+        <div style="color: #FFFFFF; font-family: 'Montserrat', system-ui, sans-serif; font-size: clamp(26px, 3vw, 42px); font-style: italic; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1;">
+          Bendito seja o dia
+        </div>
+        <div style="color: #FFE4D1; font-family: 'Montserrat', system-ui, sans-serif; font-size: clamp(20px, 2.25vw, 32px); font-style: italic; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15;">
+          que você encontrou
+        </div>
+        <div style="color: #FFFFFF; font-family: 'Montserrat', system-ui, sans-serif; font-size: clamp(38px, 4.3vw, 62px); font-style: italic; font-weight: 900; letter-spacing: -0.03em; line-height: 1.02;">
+          nossa loja
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Login Card -->
+    <section style="position: relative; z-index: 10; width: clamp(340px, 33.5vw, 480px); height: min(760px, calc(100vh - 56px)); flex-shrink: 0; background-color: #FFFFFF; border-radius: 16px; box-shadow: 0 24px 64px rgba(80, 18, 0, 0.28); padding: clamp(28px, 5vh, 56px); display: flex; flex-direction: column; justify-content: center; gap: clamp(24px, 4.5vh, 56px);">
+      <!-- Brand Logo Lockup -->
+      <div style="display: flex; align-items: center; justify-content: center; padding-top: 12px;">
+        <img src="/logo.png" alt="Bendito Carro" style="height: 80px; width: auto; display: block;" />
+      </div>
+
+      <!-- Login Form -->
+      <form id="form-login" style="display: flex; flex-direction: column; gap: 18px; width: 100%;">
+        <input class="login-input" id="usuario" type="text" required autocomplete="username" placeholder="Usuário" aria-label="Usuário" />
+        <input class="login-input" id="senha" type="password" required autocomplete="current-password" placeholder="Senha" aria-label="Senha" />
+        <div style="display: flex; justify-content: flex-end; padding-top: 2px; padding-bottom: 10px; width: 100%;">
+          <a href="#" id="esqueci" class="subtle-link" style="font-size: 14px; line-height: 20px;">Esqueci minha senha!</a>
+        </div>
+        <p id="msg" role="alert" style="color:#A82D00;font-size:14px;text-align:center;min-height:20px"></p>
+        <button type="submit" class="submit-btn">
+          <span style="width: 18px; height: 18px; flex-shrink: 0;"></span>
+          <span>Entrar</span>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
+            <path d="M3.5 9H14.5M14.5 9L10 4.5M14.5 9L10 13.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </form>
+    </section>
+  </main>
+<script>
+  const API = "http://localhost:8000";
+  const PROXIMA = "/inicio.html"; // tela de início
+  const msg = document.getElementById("msg");
+  const form = document.getElementById("form-login");
+
+  document.getElementById("esqueci").addEventListener("click", (e) => {
+    e.preventDefault();
+    msg.textContent = "Peça uma nova senha ao administrador.";
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const botao = form.querySelector("button");
+    botao.disabled = true;
+    msg.textContent = "";
+    try {
+      const res = await fetch(API + "/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ usuario: form.usuario.value, senha: form.senha.value }),
+      });
+      if (!res.ok) {
+        msg.textContent = res.status === 401 ? "Usuário ou senha inválidos." : "Erro ao entrar.";
+        return;
+      }
+      const dados = await res.json();
+      localStorage.setItem("token", dados.token);
+      location.href = PROXIMA;
+    } catch {
+      msg.textContent = "Sem conexão com o servidor.";
+    } finally {
+      botao.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

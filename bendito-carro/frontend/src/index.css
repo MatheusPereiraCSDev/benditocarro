@@ -1,0 +1,19 @@
+:root {
+  --laranja: #f97316;
+  --laranja-escuro: #ea580c;
+  --laranja-claro: #fff1e6;
+  --texto: #1f2937;
+  --cinza: #6b7280;
+  --borda: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}

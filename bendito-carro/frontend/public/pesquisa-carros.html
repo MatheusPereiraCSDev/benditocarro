@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script>if (!localStorage.getItem("token")) location.replace("/login.html");</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bendito Carro — Pesquisa de Carros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #B83200;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page-canvas {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background-color: #B83200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(16px, 2.8vh, 28px);
+      padding: clamp(20px, 3.5vh, 40px) clamp(24px, 5vw, 72px);
+      overflow: hidden;
+    }
+
+    .top-header {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1112px, 100%);
+      z-index: 10;
+    }
+
+    .brand-pill {
+      background-color: #FFFFFF;
+      border-radius: 14px;
+      padding: 10px 20px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(70, 14, 0, 0.25);
+      text-decoration: none;
+    }
+
+    .search-bar-card {
+      width: min(1112px, 100%);
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      padding: 10px 12px 10px 22px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 18px 46px rgba(70, 14, 0, 0.28);
+      border: 1.5px solid rgba(255, 160, 80, 0.4);
+      z-index: 10;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      color: #5A220A;
+      background: transparent;
+    }
+
+    .search-input::placeholder {
+      color: #8F5D45;
+    }
+
+    .search-btn {
+      height: 48px;
+      padding: 0 28px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #FF5A00 0%, #CC3D00 100%);
+      box-shadow: 0 8px 20px rgba(204, 61, 0, 0.28);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: #FFFFFF;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .search-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .results-card {
+      width: min(1112px, 100%);
+      background-color: #FFFFFF;
+      border-radius: 18px;
+      padding: clamp(16px, 2.5vh, 24px) clamp(18px, 2.5vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(70, 14, 0, 0.28);
+      border: 1.5px solid rgba(255, 160, 80, 0.4);
+      z-index: 10;
+    }
+
+    /* A lista rola dentro do cartão; o cabeçalho da tabela fica parado */
+    .rows-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #FF5A00 #FFF0E6;
+    }
+
+    .rows-scroll::-webkit-scrollbar { width: 8px; }
+    .rows-scroll::-webkit-scrollbar-track { background: #FFF0E6; border-radius: 999px; }
+    .rows-scroll::-webkit-scrollbar-thumb { background: #FF5A00; border-radius: 999px; }
+
+    .table-header {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 6px 16px 12px 16px;
+      border-bottom: 1.5px solid #EFE4DD;
+      width: 100%;
+    }
+
+    .table-header span {
+      font-weight: 700;
+      font-size: 12px;
+      color: #8F5D45;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .car-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid #F5E6DC;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .car-row:nth-child(odd) {
+      background-color: #FFFBF8;
+    }
+
+    .neon-glow {
+      filter: drop-shadow(0 0 6px #FF8C1A) drop-shadow(0 0 14px rgba(255, 90, 0, 0.85));
+    }
+
+    @keyframes neonPulseSlide {
+      0% { transform: translate(-24px, 10px); opacity: 0.74; }
+      100% { transform: translate(28px, -12px); opacity: 1; }
+    }
+
+    @keyframes neonDiagSlide {
+      0% { transform: translate(18px, -32px); opacity: 0.74; }
+      100% { transform: translate(-20px, 34px); opacity: 1; }
+    }
+
+    .anim-neon-1 { animation: neonPulseSlide 3.4s ease-in-out infinite alternate; }
+    .anim-neon-2 { animation: neonDiagSlide 3.8s ease-in-out infinite alternate-reverse; }
+  </style>
+</head>
+<body>
+  <main class="page-canvas">
+    <div style="position: absolute; right: 0; top: 0; width: min(380px, 28vw); height: min(380px, 42vh); border-bottom-left-radius: 380px; background: linear-gradient(135deg, #FF7A2F 0%, #FF4D00 100%); opacity: 0.9; z-index: 1; pointer-events: none;"></div>
+    <div style="position: absolute; left: 0; bottom: 0; width: min(300px, 22vw); height: min(240px, 27vh); border-top-right-radius: 300px; background: linear-gradient(135deg, #FF6A1A 0%, #CC3D00 100%); opacity: 0.78; z-index: 1; pointer-events: none;"></div>
+
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; inset: 0; width: 100vw; height: 100vh; z-index: 2; pointer-events: none;">
+      <path d="M-20 190 L66 340 L146 196" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+      <g class="neon-glow anim-neon-1">
+        <path d="M-20 224 L64 368 L146 224" stroke="#FF7A00" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.32" />
+        <path d="M-20 224 L64 368 L146 224" stroke="#FF9933" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />
+        <path d="M-20 224 L64 368 L146 224" stroke="#FFE8CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.98" />
+      </g>
+
+      <line x1="940" y1="-20" x2="825" y2="180" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+      <g class="neon-glow anim-neon-2">
+        <line x1="895" y1="-20" x2="780" y2="180" stroke="#FF6A00" stroke-width="18" stroke-linecap="round" opacity="0.3" />
+        <line x1="895" y1="-20" x2="780" y2="180" stroke="#FF9429" stroke-width="6" stroke-linecap="round" opacity="0.92" />
+        <line x1="895" y1="-20" x2="780" y2="180" stroke="#FFE8CC" stroke-width="2" stroke-linecap="round" opacity="0.98" />
+      </g>
+
+      <g class="neon-glow anim-neon-1">
+        <line x1="-20" y1="775" x2="260" y2="695" stroke="#FF6A00" stroke-width="18" stroke-linecap="round" opacity="0.28" />
+        <line x1="-20" y1="775" x2="260" y2="695" stroke="#FF8C1A" stroke-width="6.5" stroke-linecap="round" opacity="0.92" />
+        <line x1="-20" y1="775" x2="260" y2="695" stroke="#FFE8CC" stroke-width="2" stroke-linecap="round" opacity="0.98" />
+      </g>
+
+      <line x1="1280" y1="700" x2="1150" y2="920" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.86" />
+      <g class="neon-glow anim-neon-2">
+        <line x1="1235" y1="715" x2="1105" y2="935" stroke="#FF6A00" stroke-width="18" stroke-linecap="round" opacity="0.3" />
+        <line x1="1235" y1="715" x2="1105" y2="935" stroke="#FF9429" stroke-width="6" stroke-linecap="round" opacity="0.92" />
+        <line x1="1235" y1="715" x2="1105" y2="935" stroke="#FFE8CC" stroke-width="2" stroke-linecap="round" opacity="0.98" />
+      </g>
+    </svg>
+
+    <header class="top-header">
+      <a href="inicio.html" class="brand-pill">
+        <img src="/logo.png" alt="Bendito Carro" style="height: 34px; width: auto; display: block;" />
+      </a>
+      <h1 style="font-family: 'Montserrat', system-ui, sans-serif; font-weight: 800; font-size: clamp(18px, 1.8vw, 24px); letter-spacing: -0.02em; color: #FFFFFF;">Pesquisa de Carros</h1>
+    </header>
+
+    <form id="searchForm" class="search-bar-card">
+      <div style="display: flex; align-items: center; gap: 14px; flex: 1;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;">
+          <circle cx="11" cy="11" r="7" stroke="#CC3D00" stroke-width="2.2" />
+          <path d="M16.5 16.5L21 21" stroke="#CC3D00" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <input id="searchInput" type="text" class="search-input" placeholder="Digite o ID ou nome do carro (ex: #12, Honda HR-V)..." />
+      </div>
+      <button type="submit" class="search-btn">Pesquisar</button>
+    </form>
+
+    <section class="results-card">
+      <div class="table-header">
+        <span style="width: 90px; flex-shrink: 0;">ID</span>
+        <span style="flex: 1;">Veículo</span>
+        <span style="width: 170px; flex-shrink: 0;">Ano</span>
+        <span style="width: 150px; flex-shrink: 0;">Fornecedor</span>
+        <span style="width: 140px; flex-shrink: 0;">Valor</span>
+        <span style="width: 150px; flex-shrink: 0; text-align: right;">Validade</span>
+      </div>
+      <div id="rowsContainer" class="rows-scroll"></div>
+    </section>
+  </main>
+
+  <script>
+    const API = 'http://localhost:8000';
+    let cars = [];
+
+    // Evita que texto vindo do banco seja interpretado como HTML
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const brl = (v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    // Converte o carro da API no formato usado pela tabela
+    function paraLinha(c) {
+      const dias = Math.max(0, Math.ceil((new Date(c.expira_em) - new Date()) / 86400000));
+      return {
+        id: '#' + c.id,
+        name: c.modelo,
+        meta: String(c.ano),
+        supplier: c.fornecedor,
+        price: brl(c.preco_final),
+        status: dias <= 1 ? 'Expira hoje' : 'Expira em ' + dias + ' dias',
+        available: dias > 1,
+      };
+    }
+
+    async function carregar() {
+      rowsContainer.innerHTML = '<div style="padding: 24px; text-align: center; color: #8F5D45; font-weight: 600;">Carregando...</div>';
+      try {
+        const res = await fetch(API + '/carros', {
+          headers: { Authorization: 'Bearer ' + localStorage.getItem('token') },
+        });
+        if (res.status === 401) {
+          localStorage.removeItem('token');
+          return location.replace('/login.html');
+        }
+        if (!res.ok) throw new Error();
+        cars = (await res.json()).map(paraLinha);
+        // Vindo de "Subir anúncio": já filtra pelo id do anúncio
+        const id = new URLSearchParams(location.search).get('id');
+        if (id) searchInput.value = '#' + id;
+        filterCars();
+      } catch {
+        rowsContainer.innerHTML = '<div style="padding: 24px; text-align: center; color: #A82D00; font-weight: 600;">Não foi possível carregar o histórico.</div>';
+      }
+    }
+
+    const rowsContainer = document.getElementById('rowsContainer');
+    const searchForm = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+
+    function renderRows(list) {
+      if (!list.length) {
+        rowsContainer.innerHTML = '<div style="padding: 24px; text-align: center; color: #8F5D45; font-weight: 600;">Nenhum veículo encontrado para essa busca.</div>';
+        return;
+      }
+      rowsContainer.innerHTML = list.map((car) => `
+        <div class="car-row">
+          <span style="width: 90px; flex-shrink: 0; font-weight: 800; font-size: 14px; color: #CC3D00;">${esc(car.id)}</span>
+          <span style="flex: 1; font-weight: 700; font-size: 15px; color: #5A220A;">${esc(car.name)}</span>
+          <span style="width: 170px; flex-shrink: 0; font-weight: 500; font-size: 14px; color: #8F5D45;">${esc(car.meta)}</span>
+          <span style="width: 150px; flex-shrink: 0; font-weight: 600; font-size: 14px; color: #5A220A;">${esc(car.supplier)}</span>
+          <span style="width: 140px; flex-shrink: 0; font-weight: 800; font-size: 15px; color: #CC3D00;">${esc(car.price)}</span>
+          <div style="width: 150px; flex-shrink: 0; display: flex; justify-content: flex-end;">
+            <span style="font-weight: 700; font-size: 12px; padding: 5px 12px; border-radius: 999px; ${car.available ? 'color: #FFFFFF; background-color: #FF5A00;' : 'color: #CC3D00; background-color: #FFF0E6;'}">${esc(car.status)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCars() {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) return renderRows(cars);
+      renderRows(cars.filter((c) => c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)));
+    }
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      filterCars();
+    });
+
+    searchInput.addEventListener('input', filterCars);
+    carregar();
+  </script>
+</body>
+</html>

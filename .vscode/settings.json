@@ -1,0 +1,3 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/bendito-carro/backend/venv/Scripts/python.exe"
+}

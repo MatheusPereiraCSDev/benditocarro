@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script>if (!localStorage.getItem("token")) location.replace("/login.html");</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bendito Carro — Início</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #B83200;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .home-canvas {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background-color: #B83200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      overflow: hidden;
+    }
+
+    /* 3-dots top-left trigger button */
+    .menu-dots-btn {
+      position: absolute;
+      left: clamp(20px, 2.8vw, 40px);
+      top: clamp(20px, 4vh, 36px);
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background-color: #962600;
+      border: 1.5px solid #FF8C1A;
+      box-shadow: 0 0 20px rgba(255, 110, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 25;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .menu-dots-btn:hover {
+      background-color: #AD2D00;
+      box-shadow: 0 0 26px rgba(255, 140, 26, 0.58);
+      transform: scale(1.04);
+    }
+
+    .menu-dots-btn span {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      display: block;
+    }
+
+    /* Hero center content & left-to-right animation */
+    .hero-center {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(20px, 3.6vh, 32px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.sidebar-open .hero-center {
+      transform: translateX(130px);
+    }
+
+    @keyframes welcomeSlideInLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-110px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes logoFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .welcome-title {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 900;
+      font-size: clamp(34px, 4.7vw, 68px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      text-align: center;
+      text-shadow: 0 10px 32px rgba(70, 14, 0, 0.32);
+      animation: welcomeSlideInLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .logo-pill {
+      background-color: #FFFFFF;
+      border-radius: 18px;
+      padding: clamp(14px, 2.2vh, 20px) clamp(26px, 2.8vw, 40px);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 20px 56px rgba(70, 14, 0, 0.3);
+      border: 1.5px solid rgba(255, 160, 80, 0.45);
+      opacity: 0;
+      animation: logoFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+
+    /* Neon orange glow & back-and-forth ("ida e volta") animations */
+    .neon-glow {
+      filter: drop-shadow(0 0 6px #FF8C1A) drop-shadow(0 0 14px rgba(255, 90, 0, 0.85));
+    }
+
+    @keyframes neonChevronSweep {
+      0% {
+        stroke-dashoffset: 0;
+        opacity: 0.78;
+      }
+      100% {
+        stroke-dashoffset: -140;
+        opacity: 1;
+      }
+    }
+
+    @keyframes neonTrackLeft {
+      0% {
+        transform: translate(-38px, 11px);
+        opacity: 0.74;
+      }
+      100% {
+        transform: translate(46px, -13px);
+        opacity: 1;
+      }
+    }
+
+    @keyframes neonTrackDiag {
+      0% {
+        transform: translate(24px, -42px);
+        opacity: 0.74;
+      }
+      100% {
+        transform: translate(-26px, 44px);
+        opacity: 1;
+      }
+    }
+
+    @keyframes neonTrackRight {
+      0% {
+        transform: translate(34px, -14px);
+        opacity: 0.74;
+      }
+      100% {
+        transform: translate(-38px, 16px);
+        opacity: 1;
+      }
+    }
+
+    .anim-neon-chevron {
+      stroke-dasharray: 230 90;
+      animation: neonChevronSweep 3.2s ease-in-out infinite alternate;
+    }
+
+    .anim-neon-left-1 {
+      animation: neonTrackLeft 3.1s ease-in-out infinite alternate;
+    }
+
+    .anim-neon-left-2 {
+      animation: neonTrackLeft 3.8s ease-in-out infinite alternate-reverse;
+    }
+
+    .anim-neon-diag-1 {
+      animation: neonTrackDiag 3.5s ease-in-out infinite alternate;
+    }
+
+    .anim-neon-diag-2 {
+      animation: neonTrackDiag 3.9s ease-in-out infinite alternate-reverse;
+    }
+
+    .anim-neon-right-1 {
+      animation: neonTrackRight 3.3s ease-in-out infinite alternate;
+    }
+
+    .anim-neon-right-2 {
+      animation: neonTrackRight 4.1s ease-in-out infinite alternate-reverse;
+    }
+
+    /* Sidebar backdrop & drawer */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(45, 10, 0, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 30;
+      transition: opacity 0.3s ease;
+    }
+
+    body.sidebar-open .sidebar-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sidebar-drawer {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: min(310px, 84vw);
+      height: 100vh;
+      background-color: #FFFFFF;
+      box-shadow: 16px 0 48px rgba(70, 14, 0, 0.32);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 40;
+      transform: translateX(-105%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.sidebar-open .sidebar-drawer {
+      transform: translateX(0);
+    }
+
+    .close-dots-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid #EFE4DD;
+      background-color: #FFF7F2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3.5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .close-dots-btn:hover {
+      background-color: #FDE8DC;
+    }
+
+    .close-dots-btn span {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 999px;
+      background-color: #CC3D00;
+      display: block;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .nav-item {
+      height: 46px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 20px;
+      color: #5A220A;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-item:hover {
+      background-color: #FFF4ED;
+      color: #CC3D00;
+    }
+
+    .nav-item.active {
+      height: 48px;
+      background: linear-gradient(90deg, #FF5A00 0%, #CC3D00 100%);
+      box-shadow: 0 8px 20px rgba(204, 61, 0, 0.24);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-icon-slot {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid #EFE4DD;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .logout-link {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #CC3D00;
+      text-decoration: none;
+    }
+
+    .logout-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="home-canvas">
+    <!-- Background Orange Curves -->
+    <div style="position: absolute; right: 0px; top: 0px; width: min(420px, 30vw); height: min(420px, 47vh); border-bottom-left-radius: 420px; background: linear-gradient(135deg, #FF7A2F 0%, #FF4D00 100%); opacity: 0.92; z-index: 1; pointer-events: none;"></div>
+    <div style="position: absolute; left: 0px; bottom: 0px; width: min(320px, 24vw); height: min(260px, 29vh); border-top-right-radius: 320px; background: linear-gradient(135deg, #FF6A1A 0%, #CC3D00 100%); opacity: 0.78; z-index: 1; pointer-events: none;"></div>
+
+    <!-- White Geometric Accents -->
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; inset: 0; width: 100vw; height: 100vh; z-index: 2; pointer-events: none;">
+      <path d="M-20 220 L82 390 L178 224" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+      <line x1="940" y1="-20" x2="820" y2="195" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+      <line x1="1120" y1="-20" x2="995" y2="205" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+      <line x1="1260" y1="680" x2="1120" y2="920" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity="0.88" />
+    </svg>
+
+    <!-- Animated Neon Orange Background Lines -->
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; inset: 0; width: 100vw; height: 100vh; z-index: 2; pointer-events: none;">
+      <g class="neon-glow anim-neon-chevron">
+        <path d="M-20 254 L78 418 L176 252" stroke="#FF7A00" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.32" />
+        <path d="M-20 254 L78 418 L176 252" stroke="#FF9933" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />
+        <path d="M-20 254 L78 418 L176 252" stroke="#FFE8CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.98" />
+      </g>
+
+      <g class="neon-glow anim-neon-left-1">
+        <line x1="-20" y1="760" x2="290" y2="672" stroke="#FF6A00" stroke-width="20" stroke-linecap="round" opacity="0.28" />
+        <line x1="-20" y1="760" x2="290" y2="672" stroke="#FF8C1A" stroke-width="7" stroke-linecap="round" opacity="0.92" />
+        <line x1="-20" y1="760" x2="290" y2="672" stroke="#FFE8CC" stroke-width="2.2" stroke-linecap="round" opacity="0.98" />
+      </g>
+
+      <g class="neon-glow anim-neon-left-2">
+        <line x1="70" y1="818" x2="460" y2="708" stroke="#FF6A00" stroke-width="16" stroke-linecap="round" opacity="0.25" />
+        <line x1="70" y1="818" x2="460" y2="708" stroke="#FF9933" stroke-width="5.5" stroke-linecap="round" opacity="0.9" />
+        <line x1="70" y1="818" x2="460" y2="708" stroke="#FFE8CC" stroke-width="1.8" stroke-linecap="round" opacity="0.98" />
+      </g>
+
+      <g class="neon-glow anim-neon-diag-1">
+        <line x1="890" y1="-20" x2="770" y2="190" stroke="#FF6A00" stroke-width="18" stroke-linecap="round" opacity="0.3" />
+        <line x1="890" y1="-20" x2="770" y2="190" stroke="#FF9429" stroke-width="6" stroke-linecap="round" opacity="0.92" />
+        <line x1="890" y1="-20" x2="770" y2="190" stroke="#FFE8CC" stroke-width="2" stroke-linecap="round" opacity="0.98" />
+      </g>
+
+      <g class="neon-glow anim-neon-right-1">
+        <line x1="1380" y1="430" x2="1120" y2="540" stroke="#FF6A00" stroke-width="18" stroke-linecap="round" opacity="0.28" />
+        <line x1="1380" y1="430" x2="1120" y2="540" stroke="#FF8C1A" stroke-width="6" stroke-linecap="round" opacity="0.92" />
+        <line x1="1380" y1="430" x2="1120" y2="540" stroke="#FFE8CC" stroke-width="2" stroke-linecap="round" opacity="0.98" />
+      </g>
+
+      <g class="neon-glow anim-neon-right-2">
+        <line x1="1460" y1="530" x2="1180" y2="650" stroke="#FF6A00" stroke-width="16" stroke-linecap="round" opacity="0.25" />
+        <line x1="1460" y1="530" x2="1180" y2="650" stroke="#FF9933" stroke-width="5" stroke-linecap="round" opacity="0.9" />
+        <line x1="1460" y1="530" x2="1180" y2="650" stroke="#FFE8CC" stroke-width="1.6" stroke-linecap="round" opacity="0.98" />
+      </g>
+
+      <g class="neon-glow anim-neon-diag-2">
+        <line x1="1215" y1="705" x2="1085" y2="925" stroke="#FF6A00" stroke-width="18" stroke-linecap="round" opacity="0.3" />
+        <line x1="1215" y1="705" x2="1085" y2="925" stroke="#FF9429" stroke-width="6" stroke-linecap="round" opacity="0.92" />
+        <line x1="1215" y1="705" x2="1085" y2="925" stroke="#FFE8CC" stroke-width="2" stroke-linecap="round" opacity="0.98" />
+      </g>
+    </svg>
+
+    <!-- Top-Left 3-Dots Menu Trigger -->
+    <button type="button" id="menuDotsBtn" class="menu-dots-btn" aria-label="Abrir menu lateral" aria-expanded="false" aria-controls="sidebarDrawer">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Center Welcome + Logo -->
+    <section class="hero-center">
+      <h1 class="welcome-title" id="boasVindas">Bem-vindo!</h1>
+      <div class="logo-pill">
+        <img src="/logo.png" alt="Bendito Carro" style="height: clamp(54px, 6.5vh, 72px); width: auto; display: block;" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Backdrop -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- Left Sidebar Drawer -->
+  <aside id="sidebarDrawer" class="sidebar-drawer" aria-label="Menu principal">
+    <div style="display: flex; flex-direction: column; gap: 36px; width: 100%;">
+      <div style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; width: 100%;">
+        <div style="display: flex; flex-direction: row; align-items: center;">
+          <img src="/logo.png" alt="Bendito Carro" style="height: 40px; width: auto; display: block;" />
+        </div>
+        <button type="button" id="closeSidebarBtn" class="close-dots-btn" aria-label="Fechar menu lateral">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="nav-list">
+        <a href="/inicio.html" class="nav-item active">
+          <span class="nav-icon-slot">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M3 10.5L12 3L21 10.5V20C21 20.55 20.55 21 20 21H15V15H9V21H4C3.45 21 3 20.55 3 20V10.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>Início</span>
+        </a>
+        <a href="/gerador-anuncio.html" class="nav-item">
+          <span class="nav-icon-slot">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 11L7 5.5C7.3 4.6 8.1 4 9 4H15C15.9 4 16.7 4.6 17 5.5L19 11M4 11H20C20.6 11 21 11.4 21 12V17C21 17.6 20.6 18 20 18H19V20H16V18H8V20H5V18H4C3.4 18 3 17.6 3 17V12C3 11.4 3.4 11 4 11Z" stroke="#A82D00" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>Criar anúncio</span>
+        </a>
+        <a href="/pesquisa-carros.html" class="nav-item">
+          <span class="nav-icon-slot">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 11L7 5.5C7.3 4.6 8.1 4 9 4H15C15.9 4 16.7 4.6 17 5.5L19 11M4 11H20C20.6 11 21 11.4 21 12V17C21 17.6 20.6 18 20 18H19V20H16V18H8V20H5V18H4C3.4 18 3 17.6 3 17V12C3 11.4 3.4 11 4 11Z" stroke="#A82D00" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>Pesquisa</span>
+        </a>
+        <a href="/gestao-usuarios.html" id="navUsuarios" class="nav-item" style="display: none;">
+          <span class="nav-icon-slot">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="9" cy="8" r="3.2" stroke="#A82D00" stroke-width="1.8" />
+              <path d="M3 19C3 15.7 5.7 13.5 9 13.5C12.3 13.5 15 15.7 15 19" stroke="#A82D00" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M16 5.2C17.8 5.6 19 7 19 8.8C19 10.4 18 11.7 16.6 12.2M18 14C20 14.6 21 16.3 21 19" stroke="#A82D00" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span>Usuários</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 999px; background: linear-gradient(135deg, #FF7A2F 0%, #CC3D00 100%); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <span style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 800; font-size: 15px; color: #FFFFFF;" id="inicial"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1px;">
+          <span style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; font-size: 14px; line-height: 18px; color: #5A220A;" id="nomeUsuario"></span>
+          <span style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 500; font-size: 12px; line-height: 16px; color: #8F5D45;">bendito carro</span>
+        </div>
+      </div>
+      <a href="/login.html" id="sair" class="logout-link">Sair</a>
+    </div>
+  </aside>
+
+  <script>
+    const menuDotsBtn = document.getElementById('menuDotsBtn');
+    const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+    function setSidebarOpen(open) {
+      document.body.classList.toggle('sidebar-open', open);
+      menuDotsBtn.setAttribute('aria-expanded', String(open));
+      sidebarBackdrop.setAttribute('aria-hidden', String(!open));
+    }
+
+    menuDotsBtn.addEventListener('click', () => {
+      const isOpen = document.body.classList.contains('sidebar-open');
+      setSidebarOpen(!isOpen);
+    });
+
+    closeSidebarBtn.addEventListener('click', () => setSidebarOpen(false));
+    sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setSidebarOpen(false);
+    });
+  </script>
+  <script>
+    const API = "http://localhost:8000";
+
+    function sair() {
+      localStorage.removeItem("token");
+      location.replace("/login.html");
+    }
+
+    document.getElementById("sair").addEventListener("click", (e) => {
+      e.preventDefault();
+      sair();
+    });
+
+    async function carregarUsuario() {
+      try {
+        const res = await fetch(API + "/auth/eu", {
+          headers: { Authorization: "Bearer " + localStorage.getItem("token") },
+        });
+        if (res.status === 401) return sair();
+        if (!res.ok) return;
+        const { usuario, admin } = await res.json();
+        if (admin) document.getElementById("navUsuarios").style.display = "";
+        const nome = usuario.charAt(0).toUpperCase() + usuario.slice(1);
+        document.getElementById("boasVindas").textContent = `Bem-vindo, ${nome}!`;
+        document.getElementById("nomeUsuario").textContent = nome;
+        document.getElementById("inicial").textContent = nome.charAt(0);
+      } catch {
+      }
+    }
+
+    carregarUsuario();
+  </script>
+</body>
+</html>
